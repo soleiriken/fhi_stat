@@ -68,22 +68,4 @@ fhi_dimensjoner_tre <- function(kilde, tabell_id,
   invisible(NULL)
 }
 
-# ---- Eksempler -------------------------------------------------------------
-if (FALSE) {
-  tab <- fhi_dimensjoner_tabell("msis", 892)
-  View(tab)
 
-  # Rader for én dimensjon (i-posisjonen, ingen komma nødvendig):
-  tab[dimensjon == "kjoenn"]
-
-  # Bare verdi og label, for øverste nivå:
-  tab[niva == 1, .(dimensjon, verdi, label)]
-
-  # Antall kategorier per dimensjon:
-  tab[, .N, by = dimensjon]
-
-  # Treet i konsollen:
-  fhi_dimensjoner_tre("msis", 892)
-  fhi_dimensjoner_tre("msis", 892, dimensjon = "kjoenn")
-  fhi_dimensjoner_tre("msis", 892, maks_niva = 1)   # bare øverste nivå
-}
